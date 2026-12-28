@@ -1,0 +1,1792 @@
+
+/* ==========================================================
+   EAGLE CREST AEROSPACE
+   ABOUT US - COMPLETE STYLESHEET
+   ========================================================== */
+
+
+/* -------------------- 01. ROOT SETTINGS -------------------- */
+
+:root {
+    --background: #070b16;
+    --background-light: #0b1425;
+    --background-card: #101d32;
+    --background-card-hover: #142640;
+
+    --cyan: #24c8ec;
+    --cyan-light: #75e8ff;
+    --blue: #1476b8;
+    --red: #ed4558;
+
+    --white: #f4f8ff;
+    --text: #b1bfd1;
+    --muted: #7c8ba1;
+
+    --border: rgba(144, 174, 209, 0.17);
+    --border-cyan: rgba(36, 200, 236, 0.45);
+
+    --heading-font: "Space Grotesk", sans-serif;
+    --body-font: "DM Sans", sans-serif;
+
+    --container: 1240px;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--white);
+
+    font-family: var(--body-font);
+
+    line-height: 1.7;
+
+    overflow-x: hidden;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* -------------------- 02. HEADER -------------------- */
+
+.site-header {
+    width: 100%;
+    min-height: 82px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(5, 10, 22, 0.96);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.nav-container {
+    max-width: var(--container);
+    width: 92%;
+
+    min-height: 82px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+.logo {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+}
+
+
+.logo img {
+    width: 165px;
+    max-height: 58px;
+
+    object-fit: contain;
+}
+
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+}
+
+
+.navigation a {
+    position: relative;
+
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    transition: color 0.3s ease;
+}
+
+
+.navigation a::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -9px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--cyan);
+
+    transition: width 0.3s ease;
+}
+
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--cyan-light);
+}
+
+
+.navigation a:hover::after,
+.navigation a.active::after {
+    width: 100%;
+}
+
+
+.nav-button {
+    flex-shrink: 0;
+
+    padding: 12px 18px;
+
+    border: 1px solid var(--cyan);
+
+    color: var(--cyan-light);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+
+.nav-button:hover {
+    background: var(--cyan);
+    color: #06101b;
+}
+
+
+/* -------------------- 03. COMMON SECTION -------------------- */
+
+.section-padding {
+    padding: 100px 5%;
+}
+
+
+.section-heading {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: 0 auto 50px;
+}
+
+
+.section-label {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--cyan);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+
+.section-heading h2 {
+    font-family: var(--heading-font);
+
+    font-size: clamp(34px, 4.2vw, 52px);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+}
+
+
+.section-heading h2 span {
+    color: var(--cyan);
+}
+
+
+.section-heading > p {
+    max-width: 680px;
+
+    margin-top: 17px;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+
+/* -------------------- 04. HERO SECTION -------------------- */
+
+.about-hero {
+    min-height: 590px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background-color: #071020;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(4, 9, 21, 0.97) 0%,
+            rgba(4, 9, 21, 0.82) 48%,
+            rgba(4, 9, 21, 0.30) 100%
+        ),
+        url("assets/about-satellite-orbit.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+.about-hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 75% 40%,
+            rgba(36, 200, 236, 0.16),
+            transparent 40%
+        );
+
+    pointer-events: none;
+}
+
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            var(--background) 0%,
+            transparent 32%
+        );
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: var(--container);
+
+    width: 90%;
+
+    margin: auto;
+
+    padding: 110px 0;
+}
+
+
+.hero-content .section-label {
+    margin-bottom: 25px;
+}
+
+
+.hero-content h1 {
+    max-width: 900px;
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(45px, 7vw, 83px);
+
+    font-weight: 700;
+
+    line-height: 1.08;
+
+    letter-spacing: -3px;
+}
+
+
+.hero-content h1 span {
+    display: block;
+
+    color: var(--cyan);
+}
+
+
+.hero-content p {
+    max-width: 590px;
+
+    margin-top: 27px;
+
+    color: #c4d0e0;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 22px;
+
+    margin-top: 32px;
+
+    padding: 14px 23px;
+
+    background: var(--cyan);
+
+    color: #06111d;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    transition: all 0.3s ease;
+}
+
+
+.primary-button span {
+    font-size: 21px;
+}
+
+
+.primary-button:hover {
+    background: var(--cyan-light);
+
+    transform: translateY(-3px);
+}
+
+
+.hero-coordinate {
+    position: absolute;
+
+    right: 5%;
+    bottom: 42px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+
+/* -------------------- 05. WHO WE ARE -------------------- */
+
+.about-intro {
+    background: var(--background);
+}
+
+
+.intro-grid {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 65px;
+}
+
+
+.intro-image {
+    position: relative;
+
+    height: 410px;
+
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border: 1px solid var(--border);
+}
+
+
+.intro-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+
+.intro-image:hover img {
+    transform: scale(1.045);
+}
+
+
+.image-caption {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    padding: 12px 19px;
+
+    background: rgba(5, 11, 24, 0.92);
+
+    color: var(--cyan-light);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.intro-content h3 {
+    max-width: 520px;
+
+    margin-bottom: 22px;
+
+    font-family: var(--heading-font);
+
+    font-size: 27px;
+
+    line-height: 1.4;
+}
+
+
+.intro-content p {
+    margin-bottom: 16px;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    line-height: 1.95;
+}
+
+
+/* -------------------- 06. ORGANIZATIONAL STRUCTURE -------------------- */
+
+.organization-section {
+    background:
+        linear-gradient(
+            180deg,
+            #0a1323,
+            #080f1d
+        );
+}
+
+
+.founder-role-card {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: 0 auto 25px;
+
+    padding: 30px 35px;
+
+    display: grid;
+
+    grid-template-columns: 70px 1fr auto;
+
+    align-items: center;
+
+    gap: 25px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #122640,
+            #0c192c
+        );
+
+    border: 1px solid var(--border-cyan);
+
+    border-left: 4px solid var(--cyan);
+
+    transition: all 0.3s ease;
+}
+
+
+.founder-role-card:hover {
+    border-color: var(--cyan);
+
+    transform: translateY(-4px);
+}
+
+
+.role-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(36, 200, 236, 0.12);
+
+    border: 1px solid var(--border-cyan);
+
+    color: var(--cyan);
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.role-category {
+    color: var(--cyan);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.role-information h3 {
+    margin-top: 6px;
+
+    font-family: var(--heading-font);
+
+    font-size: 20px;
+}
+
+
+.role-information p {
+    margin-top: 5px;
+
+    color: var(--text);
+
+    font-size: 12px;
+}
+
+
+.role-holder {
+    min-width: 250px;
+
+    padding-left: 25px;
+
+    border-left: 1px solid var(--border);
+}
+
+
+.role-holder span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.role-holder strong {
+    color: var(--cyan-light);
+
+    font-size: 14px;
+}
+
+
+.organization-grid {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.organization-card {
+    position: relative;
+
+    min-height: 230px;
+
+    padding: 28px 25px;
+
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border: 1px solid var(--border);
+
+    transition: all 0.35s ease;
+}
+
+
+.organization-card:hover {
+    background: var(--background-card-hover);
+
+    border-color: var(--border-cyan);
+
+    transform: translateY(-6px);
+}
+
+
+.role-number {
+    position: absolute;
+
+    top: 13px;
+    right: 18px;
+
+    color: rgba(160, 191, 225, 0.13);
+
+    font-family: var(--heading-font);
+
+    font-size: 38px;
+    font-weight: 700;
+}
+
+
+.role-icon-small {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    background: rgba(36, 200, 236, 0.10);
+
+    border: 1px solid var(--border-cyan);
+
+    color: var(--cyan);
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+.organization-card h3 {
+    max-width: 280px;
+
+    margin-bottom: 10px;
+
+    font-family: var(--heading-font);
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+.organization-card p {
+    min-height: 48px;
+
+    margin-bottom: 17px;
+
+    color: var(--text);
+
+    font-size: 11px;
+
+    line-height: 1.8;
+}
+
+
+.announcement {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    background: rgba(237, 69, 88, 0.08);
+
+    border: 1px solid rgba(237, 69, 88, 0.35);
+
+    color: #ff8995;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* -------------------- 07. FOUNDER AND TEAM -------------------- */
+
+.team-section {
+    background: var(--background);
+}
+
+
+/* Founder main profile */
+
+.founder-profile {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: 0 auto 55px;
+
+    display: grid;
+
+    grid-template-columns: 0.85fr 1.15fr;
+
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border: 1px solid var(--border);
+}
+
+
+.founder-photo {
+    position: relative;
+
+    min-height: 580px;
+
+    overflow: hidden;
+
+    background: #13243a;
+}
+
+
+.founder-photo img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 580px;
+
+    object-fit: cover;
+
+    object-position: center top;
+
+    transition: transform 0.6s ease;
+}
+
+
+.founder-photo:hover img {
+    transform: scale(1.04);
+}
+
+
+.photo-tag {
+    position: absolute;
+
+    left: 20px;
+    bottom: 20px;
+
+    padding: 9px 14px;
+
+    background: rgba(5, 11, 24, 0.92);
+
+    color: var(--cyan-light);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.founder-details {
+    padding: 42px 38px;
+}
+
+
+.profile-label {
+    color: var(--cyan);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.founder-details h3 {
+    margin: 12px 0 8px;
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(27px, 3vw, 38px);
+
+    line-height: 1.2;
+}
+
+
+.founder-description {
+    color: var(--cyan-light) !important;
+
+    font-size: 13px !important;
+
+    font-weight: 600;
+}
+
+
+.founder-details p {
+    margin-top: 16px;
+
+    color: var(--text);
+
+    font-size: 12px;
+
+    line-height: 1.95;
+}
+
+
+.founder-qualifications {
+    margin-top: 26px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+
+.founder-qualifications div {
+    padding: 15px;
+
+    background: rgba(36, 200, 236, 0.055);
+
+    border: 1px solid var(--border);
+}
+
+
+.founder-qualifications span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--cyan);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+.founder-qualifications strong {
+    display: block;
+
+    color: var(--white);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* Team member cards */
+
+.team-grid {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+.team-card {
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border: 1px solid var(--border);
+
+    transition: all 0.35s ease;
+}
+
+
+.team-card:hover {
+    border-color: var(--border-cyan);
+
+    transform: translateY(-6px);
+}
+
+
+.team-photo {
+    width: 100%;
+
+    height: 260px;
+
+    overflow: hidden;
+
+    background: #13243a;
+}
+
+
+.team-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center top;
+
+    transition: transform 0.5s ease;
+}
+
+
+.team-card:hover .team-photo img {
+    transform: scale(1.05);
+}
+
+
+.team-information {
+    padding: 24px;
+}
+
+
+.team-role {
+    color: var(--cyan);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+
+.team-information h3 {
+    margin: 10px 0 14px;
+
+    font-family: var(--heading-font);
+
+    font-size: 17px;
+
+    line-height: 1.5;
+}
+
+
+.team-announcement {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    background: rgba(237, 69, 88, 0.08);
+
+    border: 1px solid rgba(237, 69, 88, 0.3);
+
+    color: #ff8995;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+.team-information p {
+    margin-top: 16px;
+
+    color: var(--text);
+
+    font-size: 11px;
+
+    line-height: 1.9;
+}
+
+
+/* -------------------- 08. MISSION AND VISION -------------------- */
+
+.mission-section {
+    background: var(--background-light);
+}
+
+
+.mission-grid {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+.mission-card {
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border: 1px solid var(--border);
+
+    transition: all 0.35s ease;
+}
+
+
+.mission-card:hover {
+    border-color: var(--border-cyan);
+
+    transform: translateY(-5px);
+}
+
+
+.mission-image {
+    width: 100%;
+
+    height: 275px;
+
+    overflow: hidden;
+}
+
+
+.mission-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+.mission-card:hover .mission-image img {
+    transform: scale(1.05);
+}
+
+
+.mission-content {
+    padding: 28px;
+}
+
+
+.mission-content > span {
+    color: var(--cyan);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.mission-content h3 {
+    margin: 11px 0;
+
+    font-family: var(--heading-font);
+
+    font-size: 23px;
+}
+
+
+.mission-content p {
+    color: var(--text);
+
+    font-size: 12px;
+
+    line-height: 1.95;
+}
+
+
+/* -------------------- 09. RESEARCH DOMAINS -------------------- */
+
+.domains-section {
+    background: var(--background);
+}
+
+
+.domains-grid {
+    max-width: var(--container);
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+.domain-card {
+    overflow: hidden;
+
+    background: var(--background-card);
+
+    border: 1px solid var(--border);
+
+    transition: all 0.35s ease;
+}
+
+
+.domain-card:hover {
+    border-color: var(--border-cyan);
+
+    transform: translateY(-5px);
+}
+
+
+.domain-image {
+    width: 100%;
+
+    height: 285px;
+
+    overflow: hidden;
+}
+
+
+.domain-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+.domain-card:hover .domain-image img {
+    transform: scale(1.05);
+}
+
+
+.domain-content {
+    padding: 26px;
+}
+
+
+.domain-content > span {
+    color: var(--cyan);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+
+.domain-content h3 {
+    margin: 10px 0;
+
+    font-family: var(--heading-font);
+
+    font-size: 21px;
+
+    line-height: 1.4;
+}
+
+
+.domain-content p {
+    color: var(--text);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+}
+
+
+/* -------------------- 10. COLLABORATION -------------------- */
+
+.collaboration-section {
+    position: relative;
+
+    background-color: #091326;
+
+    background-image:
+        linear-gradient(
+            rgba(5, 10, 22, 0.91),
+            rgba(5, 10, 22, 0.94)
+        ),
+        url("assets/about-astronomy.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.collaboration-content {
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.collaboration-content h2 {
+    margin-top: 15px;
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(36px, 5vw, 58px);
+
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+}
+
+
+.collaboration-content h2 span {
+    color: var(--cyan);
+}
+
+
+.collaboration-content p {
+    max-width: 650px;
+
+    margin: 22px auto 0;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    line-height: 1.95;
+}
+
+
+/* -------------------- 11. FOOTER -------------------- */
+
+.site-footer {
+    padding: 65px 5% 20px;
+
+    background: #040812;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.footer-content {
+    max-width: var(--container);
+
+    margin: auto;
+
+    padding-bottom: 45px;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 50px;
+}
+
+
+.footer-brand img {
+    width: 175px;
+
+    max-height: 65px;
+
+    object-fit: contain;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-brand p {
+    max-width: 350px;
+
+    color: var(--text);
+
+    font-size: 11px;
+
+    line-height: 1.9;
+}
+
+
+.footer-links {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+
+.footer-links h3 {
+    margin-bottom: 8px;
+
+    color: var(--cyan);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.footer-links a {
+    color: var(--text);
+
+    font-size: 11px;
+
+    transition: color 0.3s ease;
+}
+
+
+.footer-links a:hover {
+    color: var(--cyan);
+}
+
+
+.footer-bottom {
+    max-width: var(--container);
+
+    margin: auto;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+
+.footer-bottom p,
+.footer-bottom span {
+    color: var(--muted);
+
+    font-size: 9px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================
+   12. TABLET RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1050px) {
+
+    .navigation {
+        gap: 17px;
+    }
+
+    .nav-container {
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    .intro-grid {
+        gap: 35px;
+    }
+
+    .organization-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .founder-details {
+        padding: 30px 25px;
+    }
+
+}
+
+
+/* ==========================================================
+   13. MOBILE RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        position: relative;
+    }
+
+    .nav-container {
+        width: 94%;
+
+        padding: 15px 0;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .navigation {
+        width: 100%;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px 20px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+
+    .section-padding {
+        padding: 70px 5%;
+    }
+
+
+    .about-hero {
+        min-height: 490px;
+
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 80px 0;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(40px, 9vw, 62px);
+
+        letter-spacing: -2px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .intro-image {
+        height: 280px;
+    }
+
+
+    .founder-role-card {
+        grid-template-columns: 55px 1fr;
+
+        padding: 22px 18px;
+
+        gap: 15px;
+    }
+
+    .role-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .role-information h3 {
+        font-size: 16px;
+    }
+
+    .role-information p {
+        font-size: 11px;
+    }
+
+    .role-holder {
+        grid-column: 1 / -1;
+
+        min-width: 0;
+
+        padding: 15px 0 0;
+
+        border-left: none;
+
+        border-top: 1px solid var(--border);
+    }
+
+
+    .organization-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 13px;
+    }
+
+    .organization-card {
+        min-height: 225px;
+
+        padding: 20px 15px;
+    }
+
+
+    .founder-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .founder-photo {
+        height: 430px;
+
+        min-height: 0;
+    }
+
+    .founder-photo img {
+        height: 100%;
+
+        min-height: 0;
+    }
+
+    .founder-details {
+        padding: 28px 22px;
+    }
+
+    .founder-details h3 {
+        font-size: 29px;
+    }
+
+
+    .founder-qualifications {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 14px;
+    }
+
+    .team-photo {
+        height: 200px;
+    }
+
+    .team-information {
+        padding: 17px;
+    }
+
+    .team-information h3 {
+        font-size: 14px;
+    }
+
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-image {
+        height: 240px;
+    }
+
+
+    .domains-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .domain-image {
+        height: 250px;
+    }
+
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ==========================================================
+   14. SMALL MOBILE RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+    .navigation {
+        gap: 12px 14px;
+    }
+
+    .navigation a {
+        font-size: 9px;
+    }
+
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-coordinate {
+        font-size: 8px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+
+    .organization-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .organization-card {
+        min-height: auto;
+    }
+
+
+    .founder-photo {
+        height: 350px;
+    }
+
+
+    .founder-qualifications {
+        grid-template-columns: 1fr;
+    }
+
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-photo {
+        height: 260px;
+    }
+
+
+    .mission-content {
+        padding: 22px;
+    }
+
+
+    .domain-content {
+        padding: 21px;
+    }
+
+
+    .collaboration-content h2 {
+        font-size: 34px;
+    }
+
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+}
+
+
+/* -------------------- 15. REDUCED MOTION -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+    }
+
+}
